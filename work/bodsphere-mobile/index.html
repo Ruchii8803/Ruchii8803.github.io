@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bodsphere Mobile App | Case Study · Ruchika Amin</title>
+  <meta name="description" content="End-to-end mobile redesign for Bodsphere, unifying daily practice, teacher trainings, streaks, community, and audio learning across hundreds of screens.">
+  <meta property="og:title" content="Bodsphere Mobile App | Case Study · Ruchika Amin">
+  <meta property="og:description" content="End-to-end mobile redesign for Bodsphere, unifying daily practice, teacher trainings, streaks, community, and audio learning across hundreds of screens.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  
+  <div class="cursor-pill" id="cursor-pill" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand-pill" href="../../index.html">
+        <span class="brand-badge">RA</span>
+        <span>Ruchika Amin</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../../index.html#work" data-section="work">Work</a></li>
+          <li><a href="../../index.html#brand-identity" data-section="brand-identity">Identity</a></li>
+          <li><a href="../../index.html#dashboards" data-section="dashboards">Dashboards</a></li>
+          <li><a href="../../index.html#about" data-section="about">About</a></li>
+          <li><a href="../../index.html#experience" data-section="experience">Experience</a></li>
+          <li><a href="../../index.html#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="qv-btn" id="qv-toggle" type="button" aria-expanded="false" aria-controls="qv-drawer" aria-label="Open 60-second Quick View">
+          <span class="qv-switch" aria-hidden="true"></span>
+          <span class="qv-label">Quick View</span>
+        </button>
+        <a class="btn btn-primary nav-cta" href="../../index.html#contact">Say hello</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <span class="mono" style="color:var(--mute)">Navigation</span>
+        <button class="drawer-close" id="mobile-nav-close" type="button" aria-label="Close navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="../../index.html#work">Selected Work</a></li>
+        <li><a href="../../index.html#brand-identity">Brand Identity</a></li>
+        <li><a href="../../index.html#dashboards">Dashboard Showcase</a></li>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#process">Design Process</a></li>
+        <li><a href="../../index.html#skills">Skills &amp; Tools</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education &amp; Certifications</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="../../Ruchika-Amin-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Resume PDF</a>
+        <a class="btn btn-outline btn-sm" href="../../index.html#contact">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+  <main id="main">
+    
+  <article style="--pj-accent:#7C3AED;--pj-soft:#F5EFFA;--pj-bg:#F1E3EC">
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="../../index.html#work"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to Selected Work</a>
+        <span class="mono" style="color:var(--mute);display:block">Case Study 01 · Mobile App · Wellness Ecosystem</span>
+        <h1 class="case-title">Bodsphere Mobile App</h1>
+        <p class="case-lead">End-to-end mobile redesign for Bodsphere, unifying daily practice, teacher trainings, streaks, community, and audio learning across hundreds of screens.</p>
+
+        <div class="case-meta-grid">
+          <div><small class="mono">Role</small><strong>Product &amp; UI/UX Designer</strong></div>
+          <div><small class="mono">Platform</small><strong>iOS &amp; Android</strong></div>
+          <div><small class="mono">Timeline</small><strong>Nov 2025 to Present</strong></div>
+          <div><small class="mono">Tools &amp; Scope</small><strong>Figma · Design Systems · Product Design Lead</strong></div>
+        </div>
+
+        <div class="case-hero-links"><a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.bodsphere" target="_blank" rel="noopener noreferrer">Android App on Google Play <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a class="btn btn-outline btn-sm" href="https://www.bodsphere.com/" target="_blank" rel="noopener noreferrer">Visit Bodsphere.com <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a class="btn btn-outline btn-sm" href="https://sites.google.com/view/ruchikaamin/" target="_blank" rel="noopener noreferrer">Previous Portfolio Context <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+
+        <div class="case-cover tilt-card " data-tilt="3">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <img src="../../img/bod-mobile-thumb-new.jpg" alt="Bodsphere mobile stats screen unrolled in 3D with streaks, calendar, daily goals, and lotus studio setting" data-zoom data-caption="Bodsphere Mobile App">
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-two-col reveal">
+        <div>
+          <span class="mono section-kicker">01 · Context</span>
+          <h2>Overview &amp; Problem Statement</h2>
+        </div>
+        <div class="case-prose">
+          <p>Bodsphere Yoga brings a broad wellness offering into one mobile experience. Leading the product design (Nov 2025 to Present), I owned the end-to-end UX redesign across user journeys, wireframes, interactive prototypes, reusable UI components, and final interfaces.</p>
+          <p>Yoga, meditation, pranayama, accredited teacher trainings, live sessions, audiobooks, music, and community all compete for attention inside one app. The core challenge was helping practitioners choose a calm next step immediately on launch while keeping the wider ecosystem discoverable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-two-col reveal">
+        <div>
+          <span class="mono section-kicker">02 · Contribution &amp; Audience</span>
+          <h2>My Role &amp; Target Users</h2>
+        </div>
+        <div class="case-prose">
+          <h3 class="mono" style="color:var(--mute);margin-bottom:10px">My Responsibilities</h3>
+          <ul style="margin-bottom:26px"><li>Owned end-to-end UX research, user flows, wireframes, high-fidelity UI, and interactive prototypes.</li><li>Built and maintained a minimal, scalable mobile design system with rounded surfaces, consistent category cards, and berry-to-violet primary actions.</li><li>Designed core modules including Personalised Home, Continue Learning, Explore, Practice Stats, Challenges, Journal, Studio Discovery, Community, Audiobooks, Music Library, and Audio Mixer.</li><li>Collaborated closely with mobile engineers and stakeholders to ship accurate product experiences.</li></ul>
+          <h3 class="mono" style="color:var(--mute);margin-bottom:10px">Target Users</h3>
+          <ul><li>Daily yoga and meditation practitioners looking for quick, mood-aware sessions and habit continuity.</li><li>Aspiring certified yoga teachers progressing through multi-hour accredited teacher training courses.</li><li>Audio learners listening to yoga philosophy audiobooks, playlists, and soundscapes.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="case-two-col reveal">
+          <div>
+            <span class="mono section-kicker">03 · Approach</span>
+            <h2>Design Process &amp; Key Features</h2>
+          </div>
+          <div class="case-prose"><p>The core journey moves naturally from discovering a practice to starting it, returning to it, and understanding progress over time. Compact bottom navigation keeps Home, Studio, Library, Community, and Search one thumb-tap away.</p></div>
+        </div>
+        <div class="feature-grid"><div class="feature-card tilt-card reveal" data-tilt="4"><div class="tilt-sheen" aria-hidden="true"></div><h3>Personalised Home &amp; Daily Practice</h3><p>Combines a calm daily banner, mood check-in (&#x27;Feeling stressed, practice picked for this&#x27;), Today&#x27;s Practice card, and a 7-day habit streak bar to remove decision fatigue.</p></div>
+<div class="feature-card tilt-card reveal" data-tilt="4"><div class="tilt-sheen" aria-hidden="true"></div><h3>Unified Wellness Discovery</h3><p>Explore organises Yoga, Meditation, Pranayama, and Teacher Trainings alongside Audiobooks, Quizzes, Classes, Music, Soundscapes, Challenges, and Instructor profiles.</p></div>
+<div class="feature-card tilt-card reveal" data-tilt="4"><div class="tilt-sheen" aria-hidden="true"></div><h3>Insights &amp; Progress Tracking</h3><p>Streaks, weekly shields, active days, total practice hours, monthly bar graphs, focus-area breakdowns, daily goals, and practice reminders in one coherent scroll.</p></div>
+<div class="feature-card tilt-card reveal" data-tilt="4"><div class="tilt-sheen" aria-hidden="true"></div><h3>Community, Identity &amp; Audio Learning</h3><p>Rich profiles with audio introductions, video posts, followers, and certifications, paired with full Audiobooks (chapters, read/listen toggle) and curated Music playlists.</p></div></div>
+      </div>
+    </section>
+
+    
+        <section class="case-section">
+          <div class="container case-two-col reveal">
+            <div>
+              <span class="mono section-kicker">Design Decisions &amp; System</span>
+              <h2>Visual Direction &amp; Key UX Decisions</h2>
+            </div>
+            <div class="case-prose">
+              <p>Rounded light surfaces, airy spacing, consistent category imagery, and disciplined action hierarchy keep dense wellness modules calm. Berry-to-violet gradient CTAs create clear primary focus without overwhelming every surface.</p>
+              <h3 class="mono" style="color:var(--mute);margin:20px 0 10px">Key Design Decisions</h3>
+              <ul><li>Keep the primary daily practice action prominent on Home alongside a gentle mood check-in.</li><li>Group broad content by intent (&#x27;Calm my mind&#x27;, &#x27;Sleep better&#x27;, &#x27;Ease back &amp; hips&#x27;) and separate Browse, Yours, and Offline tabs.</li><li>Connect progress to clear time periods: streaks, a weekly shield (one free miss a week), monthly minutes, and an activity calendar.</li><li>Preserve listening context with Continue Listening, chapter breakdowns, and daily audio goals.</li><li>Keep member profile identity, audio introductions, certifications, and People discovery closely connected.</li></ul>
+            </div>
+          </div>
+        </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:36px">
+          <div>
+            <span class="mono section-kicker">04 · Interface Showcase</span>
+            <h2 class="section-title" style="max-width:24ch">Screens, Flows &amp; Visual Design</h2>
+          </div>
+          <p class="section-subtitle">Click any presentation or device mockup to inspect at full resolution.</p>
+        </div>
+        <div class="gallery-stack">
+        <div class="gallery-item reveal">
+          <div class="gallery-meta">
+            <h3>Personalised Home &amp; Structured Library</h3>
+            <p>Home launches straight into today&#x27;s practice, mood recommendations, and streaks, while Library organises Browse, Yours, and Offline content by practitioner intent.</p>
+          </div>
+          
+            <figure class="device-showcase-3d tilt-card" data-tilt="3">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <img src="../../img/bod-mobile-home-library.webp" alt="Bodsphere mobile home screen and library screen shown side by side" loading="lazy" data-zoom data-caption="Personalised Home &amp; Structured Library: Home launches straight into today&#x27;s practice, mood recommendations, and streaks, while Library organises Browse, Yours, and Offline content by practitioner intent.">
+            </figure>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-meta">
+            <h3>Unified Explore &amp; Multi-Format Discovery</h3>
+            <p>Surfacing Yoga, Meditation, Pranayama, and Teacher Trainings alongside quick-access tiles for Audiobooks, Quizzes, Classes, Music, Soundscapes, Challenges, and Instructors.</p>
+          </div>
+          
+            <figure class="device-showcase-3d tilt-card" data-tilt="3">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <img src="../../img/bod-mobile-explore.webp" alt="Bodsphere explore screen with expanded module callouts" loading="lazy" data-zoom data-caption="Unified Explore &amp; Multi-Format Discovery: Surfacing Yoga, Meditation, Pranayama, and Teacher Trainings alongside quick-access tiles for Audiobooks, Quizzes, Classes, Music, Soundscapes, Challenges, and Instructors.">
+            </figure>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-meta">
+            <h3>Progress, Streaks &amp; Practice Insights</h3>
+            <p>Full-scroll Stats screen connecting streaks, weekly shields, practice time, monthly trends, calendar history, daily goals, and practice reminders.</p>
+          </div>
+          
+            <figure class="device-showcase-3d tilt-card" data-tilt="3">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <img src="../../img/bod-mobile-thumb-new.jpg" alt="Bodsphere mobile stats screen showing streaks, activity calendar, and daily goal controls" loading="lazy" data-zoom data-caption="Progress, Streaks &amp; Practice Insights: Full-scroll Stats screen connecting streaks, weekly shields, practice time, monthly trends, calendar history, daily goals, and practice reminders.">
+            </figure>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-meta">
+            <h3>Community &amp; Member Identity</h3>
+            <p>Member profiles unifying Audio Intros, practice videos, People discovery, followers, certifications, and About bio into a mindful social experience.</p>
+          </div>
+          
+            <figure class="device-showcase-3d tilt-card" data-tilt="3">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <img src="../../img/bod-mobile-community-showcase.png" alt="Bodsphere mobile member profile with audio intro, practice video post, people list, and about panel" loading="lazy" data-zoom data-caption="Community &amp; Member Identity: Member profiles unifying Audio Intros, practice videos, People discovery, followers, certifications, and About bio into a mindful social experience.">
+            </figure>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-meta">
+            <h3>Integrated Learning, Audiobooks &amp; Music</h3>
+            <p>Continue Listening, daily audio goals, Yoga Sutras of Patanjali chapters with Read/Listen modes, curated ambient playlists, and a focused full-screen Music player.</p>
+          </div>
+          
+            <figure class="device-showcase-3d tilt-card" data-tilt="3">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <img src="../../img/bod-mobile-audio.png" alt="Four Bodsphere audio screens showing Continue Listening, Yoga Sutras audiobook chapters, playlists, and Radiant Flame music player" loading="lazy" data-zoom data-caption="Integrated Learning, Audiobooks &amp; Music: Continue Listening, daily audio goals, Yoga Sutras of Patanjali chapters with Read/Listen modes, curated ambient playlists, and a focused full-screen Music player.">
+            </figure>
+        </div></div>
+      </div>
+    </section>
+
+    
+        <section class="case-section">
+          <div class="container">
+            <span class="mono section-kicker reveal">Live Mobile Product</span>
+            <h2 class="reveal" style="font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-0.03em;margin-bottom:8px">Live Shipped Mobile Screens</h2>
+            <p class="reveal" style="color:var(--ink-2);max-width:64ch">Actual screenshots from the shipped Bodsphere mobile app framed in realistic 3D phone mockups across Home, 30-Hrs Yoga Nidra Teacher Training, Studio Discovery, and Member Profile.</p>
+            <div class="phone-grid">
+            <figure class="phone-card tilt-card reveal" data-tilt="6">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <div class="phone-bezel">
+                <img src="../../img/bod-mobile-home-live.jpg" alt="Live Bodsphere mobile app home screen with meditation banner, stress check-in, and streak bar" loading="lazy" data-zoom data-caption="Home &amp; Daily Practice">
+              </div>
+              <figcaption>Home &amp; Daily Practice</figcaption>
+            </figure>
+
+            <figure class="phone-card tilt-card reveal" data-tilt="6">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <div class="phone-bezel">
+                <img src="../../img/bod-mobile-course-live.jpg" alt="Live Bodsphere 30-Hrs Yoga Nidra Teacher Training screen with lessons, progress, and preview CTA" loading="lazy" data-zoom data-caption="Teacher Training Course">
+              </div>
+              <figcaption>Teacher Training Course</figcaption>
+            </figure>
+
+            <figure class="phone-card tilt-card reveal" data-tilt="6">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <div class="phone-bezel">
+                <img src="../../img/bod-mobile-studio-live.jpg" alt="Live Bodsphere Studio discovery screen filtered by city with featured teachers and programs" loading="lazy" data-zoom data-caption="Studio &amp; Live Discovery">
+              </div>
+              <figcaption>Studio &amp; Live Discovery</figcaption>
+            </figure>
+
+            <figure class="phone-card tilt-card reveal" data-tilt="6">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <div class="phone-bezel">
+                <img src="../../img/bod-mobile-profile-live.jpg" alt="Live Bodsphere user profile screen showing streaks, practice hours, challenges, and certifications" loading="lazy" data-zoom data-caption="Member Profile &amp; Milestones">
+              </div>
+              <figcaption>Member Profile &amp; Milestones</figcaption>
+            </figure></div>
+          </div>
+        </section>
+    
+    
+
+    <section class="case-section">
+      <div class="container case-two-col reveal">
+        <div>
+          <span class="mono section-kicker">05 · Outcomes &amp; Reflection</span>
+          <h2>Summary &amp; Future Opportunities</h2>
+        </div>
+        <div class="case-prose">
+          <p>Shipped across Bodsphere&#x27;s mobile experience with a cohesive component library spanning hundreds of screens and UI states. Future evaluation areas include discovery findability, progress comprehension, accessibility auditing, and returning-listener behaviour.</p>
+          <div class="case-hero-links"><a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.bodsphere" target="_blank" rel="noopener noreferrer">Android App on Google Play <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a class="btn btn-outline btn-sm" href="https://www.bodsphere.com/" target="_blank" rel="noopener noreferrer">Visit Bodsphere.com <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a class="btn btn-outline btn-sm" href="https://sites.google.com/view/ruchikaamin/" target="_blank" rel="noopener noreferrer">Previous Portfolio Context <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="next-project-nav reveal">
+          <a class="next-project-link" href="../../work/quickpay/index.html">
+            <span class="mono" style="color:var(--mute)">← Previous Case Study</span>
+            <strong>QuickPay</strong>
+          </a>
+          <a class="next-project-link align-right" href="../../work/kaamflow/index.html">
+            <span class="mono" style="color:var(--mute)">Next Case Study →</span>
+            <strong>KaamFlow</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+  </main>
+  
+  <section class="contact-section" id="contact">
+    <canvas id="contact-fluid" aria-hidden="true"></canvas>
+    <div class="container">
+      <span class="mono contact-kicker reveal">(10) Contact</span>
+      <h2 class="contact-heading reveal">Let's build something <span>thoughtful.</span></h2>
+      <p class="contact-sub reveal">
+        Open to full-time Product Designer and UI/UX Designer roles, product collaborations, and conversations with design teams.
+      </p>
+      <div class="contact-bar reveal">
+        <div class="contact-actions">
+          <button class="btn btn-light" type="button" data-copy-email="ruchiamin90@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> ruchiamin90@gmail.com
+          </button>
+          <a class="btn btn-outline-light" href="mailto:ruchiamin90@gmail.com">
+            Send Email <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn btn-outline-light" href="../../Ruchika-Amin-Resume.pdf" download>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume
+          </a>
+        </div>
+        <div class="social-links mono">
+          <a href="https://www.linkedin.com/in/ruchika-amin-105b97251/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a href="https://www.behance.net/aminruchika" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+<a href="https://github.com/Ruchii8803" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://sites.google.com/view/ruchikaamin/" target="_blank" rel="noopener noreferrer">Old Portfolio ↗</a>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <span>© 2026 Ruchika Amin · Ahmedabad, Gujarat, India</span>
+        <span>Product Designer · UI/UX Designer</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full resolution image preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <div class="drawer-backdrop" id="qv-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="60-second recruiter summary">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <span class="mono" style="color:var(--mute)">Quick View · 60-sec summary</span>
+        <button class="drawer-close" id="qv-close" type="button" aria-label="Close Quick View"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <h3>Ruchika Amin</h3>
+      <p class="drawer-bio">
+        Product &amp; UI/UX Designer with 2 years of industry experience across mobile apps, responsive web platforms, analytics dashboards, and brand identity. B.Tech ICT from DA-IICT. Based in Ahmedabad, India.
+      </p>
+
+      <span class="mono drawer-label">Selected Case Studies</span>
+      <div>
+        <a class="drawer-proj-row" href="../../work/bodsphere-mobile/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#7C3AED"></span>
+            <span>Bodsphere Mobile App</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">Nov</span>
+        </a>
+
+        <a class="drawer-proj-row" href="../../work/kaamflow/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#166534"></span>
+            <span>KaamFlow</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2026</span>
+        </a>
+
+        <a class="drawer-proj-row" href="../../work/bodsphere-web/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#4F46E5"></span>
+            <span>Bodsphere Web App</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">Nov</span>
+        </a>
+
+        <a class="drawer-proj-row" href="../../work/bloomify/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#C0267D"></span>
+            <span>Bloomify</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2025</span>
+        </a>
+
+        <a class="drawer-proj-row" href="../../work/aqua-explorer/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#1464C1"></span>
+            <span>aquaExplorer</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2024</span>
+        </a>
+
+        <a class="drawer-proj-row" href="../../work/quickpay/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#3730A3"></span>
+            <span>QuickPay</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2023</span>
+        </a></div>
+
+      <span class="mono drawer-label">Experience</span>
+      <p style="font-size:14px;color:var(--ink-2)">
+        Bodsphere Yoga (UI/UX Designer, Nov 2025 to Present) · JustGroww (Product Designer) · Shiv Infra (UI/UX Designer) · Cligent Technologies (UX/UI Intern)
+      </p>
+
+      <span class="mono drawer-label">Core Tools</span>
+      <p style="font-size:14px;color:var(--ink-2)">
+        Figma · Figma Make · Framer · Adobe XD · Miro · Zeplin · Squarespace · HTML &amp; CSS
+      </p>
+
+      <div class="drawer-actions">
+        <a class="btn btn-primary btn-sm" href="../../Ruchika-Amin-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume</a>
+        <button class="btn btn-outline btn-sm" type="button" data-copy-email="ruchiamin90@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Email</button>
+      </div>
+    </div>
+  </div>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

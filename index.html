@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruchika Amin | Product Designer | UI/UX Designer</title>
+  <meta name="description" content="Ruchika Amin is a Product Designer and UI/UX Designer in Ahmedabad with 2 years of industry experience across mobile apps, responsive web platforms, dashboards, and brand identity.">
+  <meta property="og:title" content="Ruchika Amin | Product Designer | UI/UX Designer">
+  <meta property="og:description" content="Ruchika Amin is a Product Designer and UI/UX Designer in Ahmedabad with 2 years of industry experience across mobile apps, responsive web platforms, dashboards, and brand identity.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <div class="cursor-pill" id="cursor-pill" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand-pill" href="index.html">
+        <span class="brand-badge">RA</span>
+        <span>Ruchika Amin</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#work" data-section="work">Work</a></li>
+          <li><a href="#brand-identity" data-section="brand-identity">Identity</a></li>
+          <li><a href="#dashboards" data-section="dashboards">Dashboards</a></li>
+          <li><a href="#about" data-section="about">About</a></li>
+          <li><a href="#experience" data-section="experience">Experience</a></li>
+          <li><a href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="qv-btn" id="qv-toggle" type="button" aria-expanded="false" aria-controls="qv-drawer" aria-label="Open 60-second Quick View">
+          <span class="qv-switch" aria-hidden="true"></span>
+          <span class="qv-label">Quick View</span>
+        </button>
+        <a class="btn btn-primary nav-cta" href="#contact">Say hello</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <span class="mono" style="color:var(--mute)">Navigation</span>
+        <button class="drawer-close" id="mobile-nav-close" type="button" aria-label="Close navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#work">Selected Work</a></li>
+        <li><a href="#brand-identity">Brand Identity</a></li>
+        <li><a href="#dashboards">Dashboard Showcase</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#process">Design Process</a></li>
+        <li><a href="#skills">Skills &amp; Tools</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education &amp; Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="Ruchika-Amin-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Resume PDF</a>
+        <a class="btn btn-outline btn-sm" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+  <main id="main">
+    
+  <!-- 1. FULL-BLEED KINETIC 3D HERO WITH FREESTANDING EYE-TRACKING AVATAR -->
+  <section class="hero" id="top">
+    <canvas id="hero-fluid" aria-hidden="true"></canvas>
+    <div class="hero-watermark" id="hero-watermark" aria-hidden="true">
+      <span class="wm-word active">RUCHIKA</span>
+      <span class="wm-word">DESIGNER</span>
+    </div>
+
+    <div class="hero-main">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill mono">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ahmedabad, India · Open to product design roles</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">Designing clear,</span></span>
+            <span class="line-mask"><span class="line-inner">human digital</span></span>
+            <span class="line-mask"><span class="line-inner accent-word">products.</span></span>
+          </h1>
+          <p class="hero-intro">I am Ruchika Amin, a Product and UI/UX Designer with 2 years of experience crafting mobile apps, responsive web platforms, and intuitive dashboards.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">View Selected Work <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn-outline" href="#contact">Get in Touch</a>
+            <a class="btn btn-outline" href="Ruchika-Amin-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Resume</a>
+          </div>
+          <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>2 yrs</strong>
+          <span>Industry experience</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>6+</strong>
+          <span>End-to-end case studies</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>DA-IICT</strong>
+          <span>B.Tech in ICT</span>
+        </div></div>
+        </div>
+
+        <div class="hero-figure-col">
+          <div class="hero-rim-glow" id="hero-rim-glow" aria-hidden="true"></div>
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit-2" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+          <div class="hero-pedestal-3d" aria-hidden="true"></div>
+          <div class="hero-floor-shadow" aria-hidden="true"></div>
+          <div class="avatar-freestanding" id="avatar-freestanding">
+            <img id="hero-avatar-img" src="img/avatar-hero-cutout.png" alt="Illustrated avatar of Ruchika Amin smiling in a light-blue floral top and dark jeans" width="1199" height="1312" fetchpriority="high">
+            <canvas id="avatar-eyes-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-ticker" aria-hidden="true">
+      <div class="ticker-track mono">
+        <div class="ticker-group">
+          <span>Product Design</span><span>UI/UX Systems</span><span>Mobile Apps</span><span>Responsive Web</span><span>Analytics Dashboards</span><span>Brand Identity</span><span>Interactive Prototyping</span>
+        </div>
+        <div class="ticker-group">
+          <span>Product Design</span><span>UI/UX Systems</span><span>Mobile Apps</span><span>Responsive Web</span><span>Analytics Dashboards</span><span>Brand Identity</span><span>Interactive Prototyping</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SELECTED WORK (6 CLICKABLE CASE STUDIES IN SYMMETRICAL 2x3 GRID) -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(01) Selected Work</span>
+          <h2 class="section-title">Products &amp; Case Studies</h2>
+        </div>
+        <p class="section-subtitle">
+          End-to-end product design across mobile apps, financial wellness, responsive web platforms, and institutional analytics. Select any card to open the full case study.
+        </p>
+      </div>
+      <div class="projects-grid-6">
+        <article class="project-card tilt-card reveal" data-tilt="5.5" data-cursor="CASE STUDY ↗" style="--pj-accent:#7C3AED;--pj-soft:#F5EFFA;--pj-bg:#F1E3EC">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <a href="work/bodsphere-mobile/index.html" class="project-media " aria-label="Open Bodsphere Mobile App full case study">
+            <span class="project-num mono">01</span>
+            <img src="img/bod-mobile-thumb-new.jpg" alt="Bodsphere mobile stats screen unrolled in 3D with streaks, calendar, daily goals, and lotus studio setting" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-meta mono">
+              <span>Mobile App · Wellness Ecosystem</span>
+              <span>Nov 2025 to Present</span>
+            </div>
+            <h3 class="project-title">
+              <a href="work/bodsphere-mobile/index.html">Bodsphere Mobile App</a>
+            </h3>
+            <p class="project-summary">End-to-end mobile redesign for Bodsphere, unifying daily practice, teacher trainings, streaks, community, and audio learning across hundreds of screens.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Mobile UX/UI</span><span class="tag-chip">Design System</span><span class="tag-chip">Audio &amp; Learning</span><span class="tag-chip">Live Product</span>
+            </div>
+            <a class="project-cta" href="work/bodsphere-mobile/index.html">
+              <span>Read Full Case Study</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-tilt="5.5" data-cursor="CASE STUDY ↗" style="--pj-accent:#166534;--pj-soft:#ECFDF5;--pj-bg:#D9DFD6">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <a href="work/kaamflow/index.html" class="project-media " aria-label="Open KaamFlow full case study">
+            <span class="project-num mono">02</span>
+            <img src="img/kaamflow-cover.jpg" alt="KaamFlow mobile app showing Weekly Take-home ₹4,780 alongside Weekly Trend, Work vs Expenses, Savings Goal, and Expected Payout cards" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-meta mono">
+              <span>Mobile Product Design · Financial Wellness</span>
+              <span>2026</span>
+            </div>
+            <h3 class="project-title">
+              <a href="work/kaamflow/index.html">KaamFlow</a>
+            </h3>
+            <p class="project-summary">Financial clarity for India&#x27;s gig workforce, connecting received income, work costs, expected payouts, and weekly savings plans in one calm mobile view.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Financial Wellness</span><span class="tag-chip">Mobile Product</span><span class="tag-chip">IA &amp; Flows</span><span class="tag-chip">Figma Prototype</span>
+            </div>
+            <a class="project-cta" href="work/kaamflow/index.html">
+              <span>Read Full Case Study</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-tilt="5.5" data-cursor="CASE STUDY ↗" style="--pj-accent:#4F46E5;--pj-soft:#EEF2FF;--pj-bg:#EFE5DD">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <a href="work/bodsphere-web/index.html" class="project-media " aria-label="Open Bodsphere Web App full case study">
+            <span class="project-num mono">03</span>
+            <img src="img/bod-web-thumb-new.jpg" alt="Bodsphere responsive web application and community displayed across iMac desktop, MacBook laptop, tablets, and smartphones" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-meta mono">
+              <span>Responsive Web · Institutional Portal</span>
+              <span>Nov 2025 to Present</span>
+            </div>
+            <h3 class="project-title">
+              <a href="work/bodsphere-web/index.html">Bodsphere Web App</a>
+            </h3>
+            <p class="project-summary">Responsive web platform connecting practitioner workflows, multi-device community, Shopify touchpoints, and the Bodsphere Institutional Analytics Dashboard.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Responsive Web</span><span class="tag-chip">Institutional Dashboard</span><span class="tag-chip">Community</span><span class="tag-chip">Live Platform</span>
+            </div>
+            <a class="project-cta" href="work/bodsphere-web/index.html">
+              <span>Read Full Case Study</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-tilt="5.5" data-cursor="CASE STUDY ↗" style="--pj-accent:#C0267D;--pj-soft:#FDF2F8;--pj-bg:#F4D5DF">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <a href="work/bloomify/index.html" class="project-media " aria-label="Open Bloomify full case study">
+            <span class="project-num mono">04</span>
+            <img src="img/bloomify-thumb-new.png" alt="Bloomify flower delivery mobile app screens showing Order Status, Welcome onboarding, Home catalog, Gerbera product details, and Pre-made Bouquets" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-meta mono">
+              <span>Mobile App · Sales Website</span>
+              <span>2025</span>
+            </div>
+            <h3 class="project-title">
+              <a href="work/bloomify/index.html">Bloomify</a>
+            </h3>
+            <p class="project-summary">Flower delivery mobile app and responsive sales website built for effortless curated gifting, custom bouquets, and real-time same-day delivery tracking.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Mobile App</span><span class="tag-chip">Sales Website</span><span class="tag-chip">Conversion UI</span><span class="tag-chip">Fellowship</span>
+            </div>
+            <a class="project-cta" href="work/bloomify/index.html">
+              <span>Read Full Case Study</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-tilt="5.5" data-cursor="CASE STUDY ↗" style="--pj-accent:#1464C1;--pj-soft:#EBF4FF;--pj-bg:#BBD6F5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <a href="work/aqua-explorer/index.html" class="project-media " aria-label="Open aquaExplorer full case study">
+            <span class="project-num mono">05</span>
+            <img src="img/aquaexplorer-card-hd.jpg" alt="aquaExplorer mobile app shown on three 3D blue smartphones: Login, Trending Activities with Parasailing, and Ocean Rush details" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-meta mono">
+              <span>Mobile App · UX Research</span>
+              <span>2024</span>
+            </div>
+            <h3 class="project-title">
+              <a href="work/aqua-explorer/index.html">aquaExplorer</a>
+            </h3>
+            <p class="project-summary">Mobile app helping solo and group travelers discover, compare, and pre-book Andaman water activities with clear pricing, safety tips, and weather forecasts.</p>
+            <div class="tag-row">
+              <span class="tag-chip">User Research</span><span class="tag-chip">Personas &amp; Flows</span><span class="tag-chip">Wireframes</span><span class="tag-chip">Mobile UI</span>
+            </div>
+            <a class="project-cta" href="work/aqua-explorer/index.html">
+              <span>Read Full Case Study</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card tilt-card reveal" data-tilt="5.5" data-cursor="CASE STUDY ↗" style="--pj-accent:#3730A3;--pj-soft:#EEECFB;--pj-bg:#DFDBF8">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <a href="work/quickpay/index.html" class="project-media " aria-label="Open QuickPay full case study">
+            <span class="project-num mono">06</span>
+            <img src="img/quickpay-card-hd.jpg" alt="QuickPay mobile app shown on three 3D blue smartphones: secure login, group bill-splitting balances, and language-ready launch screen" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-meta mono">
+              <span>Mobile App · Fintech UX</span>
+              <span>2023</span>
+            </div>
+            <h3 class="project-title">
+              <a href="work/quickpay/index.html">QuickPay</a>
+            </h3>
+            <p class="project-summary">Mobile payments and group bill-splitting app built for fast, secure everyday transactions, validated from paper prototype to clickable Figma flows.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Fintech UX</span><span class="tag-chip">Bill Splitting</span><span class="tag-chip">Paper Prototype</span><span class="tag-chip">Mobile UI</span>
+            </div>
+            <a class="project-cta" href="work/quickpay/index.html">
+              <span>Read Full Case Study</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article></div>
+    </div>
+  </section>
+
+  <!-- 3. BRAND IDENTITY CONTINUOUS 3D LOGO CAROUSEL -->
+  <section class="section brand-section" id="brand-identity">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(02) Brand &amp; Visual Identity</span>
+          <h2 class="section-title">Logos &amp; Identity Systems</h2>
+        </div>
+        <p class="section-subtitle">
+          Original brand marks, seasonal editions, and wordmarks crafted for Bodsphere and Brink AI. Hover to pause and tilt, or click to zoom.
+        </p>
+      </div>
+    </div>
+
+    <div class="marquee-viewport reveal" id="brand-marquee-viewport" aria-label="Continuous showcase of Bodsphere and Brink AI logos">
+      <div class="marquee-track" id="brand-marquee-track">
+        <div class="marquee-group">
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Golden Sparkle Identity" role="button" tabindex="0" aria-label="Inspect Bodsphere Golden Sparkle Identity">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-bodsphere-gold.jpg" alt="Bodsphere logo surrounded by a golden sparkle halo" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Golden Sparkle Identity</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Brink AI: Primary Wordmark &amp; Mark" role="button" tabindex="0" aria-label="Inspect Brink AI Primary Wordmark &amp; Mark">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-brink-wordmark.png" alt="Brink AI horizontal wordmark and geometric B emblem" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Brink AI</strong>
+            <span class="mono">Primary Wordmark &amp; Mark</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Festive Holiday Mark" role="button" tabindex="0" aria-label="Inspect Bodsphere Festive Holiday Mark">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-bodsphere-festive.jpg" alt="Bodsphere festive Christmas logo with Santa hat and holiday tree" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Festive Holiday Mark</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Brink AI: Geometric Brand Symbol" role="button" tabindex="0" aria-label="Inspect Brink AI Geometric Brand Symbol">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-brink-mark.png" alt="Brink AI standalone geometric two-tone B symbol" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Brink AI</strong>
+            <span class="mono">Geometric Brand Symbol</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Wool-Felt Festive Edition" role="button" tabindex="0" aria-label="Inspect Bodsphere Wool-Felt Festive Edition">
+          <div class="logo-well" style="--logo-bg:#B80E0C">
+            <img src="img/logo-bodsphere-felt-red.jpg" alt="Bodsphere 3D tactile red wool-felt seasonal logo" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Wool-Felt Festive Edition</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Wool-Felt Dark App Icon" role="button" tabindex="0" aria-label="Inspect Bodsphere Wool-Felt Dark App Icon">
+          <div class="logo-well" style="--logo-bg:#000000">
+            <img src="img/logo-bodsphere-felt-dark.jpg" alt="Bodsphere 3D tactile charcoal wool-felt winter app icon" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Wool-Felt Dark App Icon</span>
+          </div>
+        </div></div>
+        <div class="marquee-group" aria-hidden="true">
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Golden Sparkle Identity" role="button" tabindex="0" aria-label="Inspect Bodsphere Golden Sparkle Identity">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-bodsphere-gold.jpg" alt="Bodsphere logo surrounded by a golden sparkle halo" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Golden Sparkle Identity</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Brink AI: Primary Wordmark &amp; Mark" role="button" tabindex="0" aria-label="Inspect Brink AI Primary Wordmark &amp; Mark">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-brink-wordmark.png" alt="Brink AI horizontal wordmark and geometric B emblem" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Brink AI</strong>
+            <span class="mono">Primary Wordmark &amp; Mark</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Festive Holiday Mark" role="button" tabindex="0" aria-label="Inspect Bodsphere Festive Holiday Mark">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-bodsphere-festive.jpg" alt="Bodsphere festive Christmas logo with Santa hat and holiday tree" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Festive Holiday Mark</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Brink AI: Geometric Brand Symbol" role="button" tabindex="0" aria-label="Inspect Brink AI Geometric Brand Symbol">
+          <div class="logo-well" style="--logo-bg:#FFFFFF">
+            <img src="img/logo-brink-mark.png" alt="Brink AI standalone geometric two-tone B symbol" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Brink AI</strong>
+            <span class="mono">Geometric Brand Symbol</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Wool-Felt Festive Edition" role="button" tabindex="0" aria-label="Inspect Bodsphere Wool-Felt Festive Edition">
+          <div class="logo-well" style="--logo-bg:#B80E0C">
+            <img src="img/logo-bodsphere-felt-red.jpg" alt="Bodsphere 3D tactile red wool-felt seasonal logo" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Wool-Felt Festive Edition</span>
+          </div>
+        </div>
+
+        <div class="logo-card" data-cursor="INSPECT ⤢" data-zoom data-caption="Bodsphere: Wool-Felt Dark App Icon" role="button" tabindex="0" aria-label="Inspect Bodsphere Wool-Felt Dark App Icon">
+          <div class="logo-well" style="--logo-bg:#000000">
+            <img src="img/logo-bodsphere-felt-dark.jpg" alt="Bodsphere 3D tactile charcoal wool-felt winter app icon" loading="lazy">
+          </div>
+          <div class="logo-caption">
+            <strong>Bodsphere</strong>
+            <span class="mono">Wool-Felt Dark App Icon</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ADDITIONAL DASHBOARD SHOWCASE -->
+  <section class="section dash-section" id="dashboards">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(03) Dashboard Design Showcase</span>
+          <h2 class="section-title">Data-Rich Interfaces &amp; Workspaces</h2>
+        </div>
+        <p class="section-subtitle">
+          Four B2B SaaS, analytics, operations, and AI workspace dashboards alongside the Bodsphere Institutional Portal inside the Web App case study. Click any screen to zoom.
+        </p>
+      </div>
+      <div class="dash-grid">
+        <article class="dash-card tilt-card reveal" data-tilt="4.5" data-cursor="INSPECT ⤢">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="dash-frame" data-zoom data-caption="Intricare Admin Dashboard (B2B SaaS · User &amp; Team Management)" role="button" tabindex="0" aria-label="Zoom Intricare Admin Dashboard">
+            <div class="dash-browser-shell">
+              <div class="dash-chrome">
+                <div class="dash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="dash-zoom-hint mono"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Full View</span>
+              </div>
+              <img src="img/dash-intricare.png" alt="Intricare B2B SaaS user management admin dashboard with KPI cards, quick invite panel, permission settings, and user table" loading="lazy">
+            </div>
+          </div>
+          <div class="dash-content">
+            <span class="mono" style="color:var(--mute)">B2B SaaS · User &amp; Team Management</span>
+            <h3>Intricare Admin Dashboard</h3>
+            <p>Streamlines user and team administration for a B2B SaaS platform with KPI cards, CSV Quick Invite, permission controls, and searchable user tables.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Component-based UI</span><span class="tag-chip">CSV Quick Invite</span><span class="tag-chip">Role &amp; Permission controls</span>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn-outline btn-sm" type="button" onclick="this.closest('.dash-card').querySelector('.dash-frame').click()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Inspect Screen
+              </button>
+              <a class="btn btn-outline btn-sm" href="https://www.figma.com/proto/IIC2JxlbTp0pOyiUsXPDDx/Dashboard_Intricare-Technologies" target="_blank" rel="noopener noreferrer">Figma Prototype <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a><a class="btn btn-outline btn-sm" href="https://www.figma.com/design/IIC2JxlbTp0pOyiUsXPDDx/Dashboard_Intricare-Technologies" target="_blank" rel="noopener noreferrer">Figma File <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dash-card tilt-card reveal" data-tilt="4.5" data-cursor="INSPECT ⤢">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="dash-frame" data-zoom data-caption="Sales &amp; CRM Analytics Dashboard (B2B SaaS · Sales Pipeline &amp; CSAT)" role="button" tabindex="0" aria-label="Zoom Sales &amp; CRM Analytics Dashboard">
+            <div class="dash-browser-shell">
+              <div class="dash-chrome">
+                <div class="dash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="dash-zoom-hint mono"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Full View</span>
+              </div>
+              <img src="img/dash-pepsales.png" alt="Sales analytics dashboard displaying lead qualification donut chart, conversion trend line, upcoming meetings agenda cards, and CSAT widget" loading="lazy">
+            </div>
+          </div>
+          <div class="dash-content">
+            <span class="mono" style="color:var(--mute)">B2B SaaS · Sales Pipeline &amp; CSAT</span>
+            <h3>Sales &amp; CRM Analytics Dashboard</h3>
+            <p>B2B sales workflow dashboard combining lead qualification breakdowns, monthly conversion trends, upcoming meeting agendas, and a CSAT feedback widget.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Lead funnel &amp; conversion</span><span class="tag-chip">Meeting agenda cards</span><span class="tag-chip">CSAT feedback widget</span>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn-outline btn-sm" type="button" onclick="this.closest('.dash-card').querySelector('.dash-frame').click()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Inspect Screen
+              </button>
+              <a class="btn btn-outline btn-sm" href="https://www.figma.com/proto/ZAlzvEadb7nLmRIOTq2vpe/Pepsales_Tasks_UX-Design-Intern" target="_blank" rel="noopener noreferrer">Figma Prototype <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dash-card tilt-card reveal" data-tilt="4.5" data-cursor="INSPECT ⤢">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="dash-frame" data-zoom data-caption="Fleet &amp; Battery Operations Dashboard (Operations · EV Fleet Monitoring)" role="button" tabindex="0" aria-label="Zoom Fleet &amp; Battery Operations Dashboard">
+            <div class="dash-browser-shell">
+              <div class="dash-chrome">
+                <div class="dash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="dash-zoom-hint mono"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Full View</span>
+              </div>
+              <img src="img/dash-fleet.png" alt="Fleet and battery monitoring dashboard showing total vehicles, average battery health, active charging sessions, alerts, and visitor insights" loading="lazy">
+            </div>
+          </div>
+          <div class="dash-content">
+            <span class="mono" style="color:var(--mute)">Operations · EV Fleet Monitoring</span>
+            <h3>Fleet &amp; Battery Operations Dashboard</h3>
+            <p>EV operations dashboard pairing fleet battery KPIs with per-vehicle health progress bars, live charging status cards, and prioritized low-battery alerts.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Real-time battery health</span><span class="tag-chip">Charging progress cards</span><span class="tag-chip">Prioritized alert tabs</span>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn-outline btn-sm" type="button" onclick="this.closest('.dash-card').querySelector('.dash-frame').click()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Inspect Screen
+              </button>
+              
+            </div>
+          </div>
+        </article>
+
+        <article class="dash-card tilt-card reveal" data-tilt="4.5" data-cursor="INSPECT ⤢">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="dash-frame" data-zoom data-caption="Comparely: AI Document Comparison Workspace (AI Productivity · Web Workspace)" role="button" tabindex="0" aria-label="Zoom Comparely: AI Document Comparison Workspace">
+            <div class="dash-browser-shell">
+              <div class="dash-chrome">
+                <div class="dash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="dash-zoom-hint mono"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Full View</span>
+              </div>
+              <img src="img/dash-comparely.png" alt="Comparely AI document comparison web workspace showing side-by-side document summaries and color-tagged similarities and differences" loading="lazy">
+            </div>
+          </div>
+          <div class="dash-content">
+            <span class="mono" style="color:var(--mute)">AI Productivity · Web Workspace</span>
+            <h3>Comparely: AI Document Comparison Workspace</h3>
+            <p>12-column web workspace simplifying AI document comparison with side-by-side summaries, colour-tagged similarities and differences, and tone and privacy controls.</p>
+            <div class="tag-row">
+              <span class="tag-chip">Side-by-side AI summaries</span><span class="tag-chip">Tone &amp; privacy settings</span><span class="tag-chip">8px &amp; 12-col grid</span>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn-outline btn-sm" type="button" onclick="this.closest('.dash-card').querySelector('.dash-frame').click()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Inspect Screen
+              </button>
+              <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1gCWwtlY4Tu5yGqPbFGNq07nXg8ZocoSL/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Case Study PDF <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article></div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT ME -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(04) About Me</span>
+          <h2 class="section-title">An engineer by training, a designer by choice.</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal reveal-left"><p>I completed my B.Tech in Information and Communication Technology at Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT), Gandhinagar, in July 2025, and chose to build my career in product and UI/UX design.</p>
+<p>Good design is more than clean visuals. It is about understanding people, uncovering real needs, and making everyday workflows simpler. Over the past two years, I have worked end-to-end across consumer wellness platforms, financial wellness concepts, institutional dashboards, startups, and web products.</p>
+<p>While I use modern AI tools to speed up exploration and prototyping, every decision starts with critical thinking and user empathy. Away from Figma, you will find me writing poetry, practicing classical dance, or revisiting Don Norman&#x27;s The Design of Everyday Things.</p></div>
+        <aside class="about-aside reveal reveal-right" aria-label="Profile highlights">
+          <div class="about-avatar-card tilt-card" data-tilt="5" data-scroll-depth="16">
+            <div class="tilt-sheen" aria-hidden="true"></div>
+            <img src="img/avatar-about.jpg" alt="Illustrated avatar of Ruchika Amin smiling with a laptop, Figma icon, and a dream design create note" loading="lazy">
+          </div>
+          <div class="about-card">
+            <ul class="fact-list"><li><small class="mono">Based in</small><strong>Ahmedabad, Gujarat, India</strong></li>
+<li><small class="mono">Current Role</small><strong>UI/UX Designer at Bodsphere Yoga (Remote)</strong></li>
+<li><small class="mono">Education</small><strong>B.Tech in ICT, DA-IICT Gandhinagar (2021 to 2025)</strong></li>
+<li><small class="mono">Languages</small><strong>English (Professional) · Hindi (Native) · Gujarati</strong></li>
+<li><small class="mono">Interests</small><strong>Problem Solving · Classical Dancing · Poem Writing</strong></li></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DESIGN PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(05) Design Process</span>
+          <h2 class="section-title">How I Approach a Problem</h2>
+        </div>
+        <p class="section-subtitle">
+          An iterative workflow grounded in user clarity, structured flows, and close collaboration with engineering teams.
+        </p>
+      </div>
+      <div class="process-rail" aria-hidden="true"><i id="process-rail-fill"></i></div>
+      <div class="process-grid">
+        <div class="process-card tilt-card reveal" data-tilt="5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono process-step">Step 01</span>
+          <h3>Understand &amp; Empathize</h3>
+          <p>Unpack business requirements, technical constraints, and the real human problem before opening a design canvas.</p>
+        </div>
+
+        <div class="process-card tilt-card reveal" data-tilt="5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono process-step">Step 02</span>
+          <h3>Research &amp; Benchmark</h3>
+          <p>Study user behaviour, personas, heuristic evaluations, and product benchmarks to uncover genuine friction.</p>
+        </div>
+
+        <div class="process-card tilt-card reveal" data-tilt="5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono process-step">Step 03</span>
+          <h3>Architecture &amp; User Flows</h3>
+          <p>Map clear user flows and screen hierarchies so every view, tab, and action has a deliberate purpose.</p>
+        </div>
+
+        <div class="process-card tilt-card reveal" data-tilt="5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono process-step">Step 04</span>
+          <h3>Wireframes &amp; Prototypes</h3>
+          <p>Iterate quickly from sketches and wireframes to clickable Figma prototypes to validate usability early.</p>
+        </div>
+
+        <div class="process-card tilt-card reveal" data-tilt="5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono process-step">Step 05</span>
+          <h3>Visual Design &amp; Systems</h3>
+          <p>Craft minimal, accessible high-fidelity interfaces backed by reusable components and responsive patterns.</p>
+        </div>
+
+        <div class="process-card tilt-card reveal" data-tilt="5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono process-step">Step 06</span>
+          <h3>Developer Handoff</h3>
+          <p>Partner closely with engineers using Figma specs and Zeplin to refine edge states and match design intent.</p>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 7. SKILLS & TOOLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(06) Skills &amp; Tools</span>
+          <h2 class="section-title">Capabilities Across the Product Lifecycle</h2>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group tilt-card reveal" data-tilt="3.5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <h3>Product &amp; UI/UX Design</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Product Design</span><span class="skill-pill">UI/UX Design</span><span class="skill-pill">User Centered Design (UCD)</span><span class="skill-pill">Responsive Web Design</span><span class="skill-pill">Mobile App Design</span><span class="skill-pill">Dashboard Design</span>
+          </div>
+        </div>
+
+        <div class="skill-group tilt-card reveal" data-tilt="3.5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <h3>Research &amp; Strategy</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">User Research</span><span class="skill-pill">Information Architecture</span><span class="skill-pill">User Flows</span><span class="skill-pill">Heuristic Evaluation</span><span class="skill-pill">Usability Testing</span><span class="skill-pill">HCI (Human Computer Interaction)</span>
+          </div>
+        </div>
+
+        <div class="skill-group tilt-card reveal" data-tilt="3.5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <h3>Prototyping &amp; Craft</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Wireframing</span><span class="skill-pill">Interactive Prototyping</span><span class="skill-pill">Interaction Design</span><span class="skill-pill">Design Systems</span><span class="skill-pill">Visual Design</span><span class="skill-pill">Brand Identity</span><span class="skill-pill">Developer Handoff</span>
+          </div>
+        </div>
+
+        <div class="skill-group tilt-card reveal" data-tilt="3.5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <h3>Tools &amp; Frontend</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Figma</span><span class="skill-pill">Figma Make</span><span class="skill-pill">Framer</span><span class="skill-pill">Adobe XD</span><span class="skill-pill">Miro</span><span class="skill-pill">Zeplin</span><span class="skill-pill">Squarespace</span><span class="skill-pill">Adobe Creative Suite</span><span class="skill-pill">HTML &amp; CSS</span>
+          </div>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 8. EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(07) Experience</span>
+          <h2 class="section-title">Industry Experience</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href="Ruchika-Amin-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Full Resume PDF</a>
+      </div>
+      <div class="exp-timeline">
+        <div class="exp-spine-track" aria-hidden="true"><span class="exp-spine-fill" id="exp-spine-fill"></span></div>
+        <div class="exp-list">
+        <article class="exp-item reveal">
+          <div class="exp-left">
+            <span class="mono exp-period">Nov 2025 to Present</span>
+            <h3>Bodsphere Yoga</h3>
+            <span class="exp-loc">Delhi · Remote</span>
+          </div>
+          <div class="exp-right">
+            <div class="exp-role">UI/UX Designer</div>
+            <p class="exp-summary">Leading end-to-end UX and UI across the web application, mobile app, Shopify store, and the Bodsphere Institutional Analytics Portal.</p>
+            <ul class="exp-points">
+              <li>Redesigned Bodsphere&#x27;s mobile and web applications with a minimal, responsive design system across hundreds of screens.</li><li>Owned research, user flows, wireframes, prototypes, and core modules including Community, Studio, Live Sessions, Yoga Challenges, Audiobooks, Music Library, Audio Mixer, and Continue Learning.</li><li>Building the Bodsphere Institutional Analytics Portal from scratch while also designing brand banners and festive visual assets.</li>
+            </ul>
+            <div style="margin-top:16px"><a class="btn btn-outline btn-sm" href="work/bodsphere-mobile/index.html">View Bodsphere Case Study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-left">
+            <span class="mono exp-period">Jul 2025 to Nov 2025</span>
+            <h3>JustGroww</h3>
+            <span class="exp-loc">Gandhinagar · Remote</span>
+          </div>
+          <div class="exp-right">
+            <div class="exp-role">Product Designer</div>
+            <p class="exp-summary">Designed end-to-end digital experiences and interfaces from scratch while shaping the brand&#x27;s visual identity.</p>
+            <ul class="exp-points">
+              <li>Collaborated closely with developers to translate product concepts into functional user flows and clean interfaces.</li><li>Managed creative visual content across social channels to keep the brand consistent, engaging, and human.</li>
+            </ul>
+            
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-left">
+            <span class="mono exp-period">Jan 2025 to Jul 2025</span>
+            <h3>Shiv Infra</h3>
+            <span class="exp-loc">Ahmedabad</span>
+          </div>
+          <div class="exp-right">
+            <div class="exp-role">UI/UX Designer</div>
+            <p class="exp-summary">Created brochure-style website layouts and digital visuals to establish the brand&#x27;s online identity in real estate and interiors.</p>
+            <ul class="exp-points">
+              <li>Worked directly with founders to align web layouts with real estate and interior business goals.</li><li>Designed consistent social media creatives to support brand visibility and audience engagement.</li>
+            </ul>
+            
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-left">
+            <span class="mono exp-period">May 2024 to Jul 2024</span>
+            <h3>Cligent Technologies</h3>
+            <span class="exp-loc">Ahmedabad</span>
+          </div>
+          <div class="exp-right">
+            <div class="exp-role">UI/UX Designer Intern</div>
+            <p class="exp-summary">Improved interfaces, conducted UX research, and handed off developer-ready specs in Zeplin for health-tech and diamond industry applications.</p>
+            <ul class="exp-points">
+              <li>Researched vital health data and created wireframes and prototypes for Aarogyam, a health monitoring app, alongside its informative website and logo.</li><li>Enhanced usability and accessibility across a diamond application while collaborating closely with developers via Zeplin.</li>
+            </ul>
+            
+          </div>
+        </article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. EDUCATION & CERTIFICATIONS -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono section-kicker">(08) Education &amp; Recognition</span>
+          <h2 class="section-title">Academic Foundation &amp; Certifications</h2>
+        </div>
+      </div>
+      <div class="edu-cert-grid">
+        <div>
+        <article class="edu-card tilt-card reveal reveal-left" data-tilt="3.5">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <span class="mono" style="color:var(--mute)">Oct 2021 to Jul 2025 · Gandhinagar, Gujarat</span>
+          <h3>B.Tech in Information &amp; Communication Technology (ICT)</h3>
+          <div class="edu-inst">Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)</div>
+          <p class="edu-details">Completed Human Computer Interaction (HCI) design elective. Active campus designer as Associate Core Member at MSTC (Microsoft Student Technical Club), member of Muse (The Design Club), Radio Club DA-IICT, and DA-IICT Theatre Group.</p>
+        </article></div>
+        <div class="cert-list">
+        <article class="cert-card reveal reveal-right">
+          <div class="cert-top">
+            <h4>Winner: Winter of Code (WOC 5.0)</h4>
+            <span class="mono" style="color:var(--mute)">Award</span>
+          </div>
+          <div class="cert-issuer">DA-IICT · 1st Prize in UI/UX Designing &amp; Prototyping</div>
+          <p>Awarded first prize for designing and prototyping the DA-IICT eCampus mobile application.</p>
+          <a class="cert-link" href="https://drive.google.com/file/d/1aL6gPoj50WXJW-6mZUDsXnUYub7Zbuph/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </article>
+
+        <article class="cert-card reveal reveal-right">
+          <div class="cert-top">
+            <h4>UI &amp; UX Fellowship</h4>
+            <span class="mono" style="color:var(--mute)">Mar 2025 to Apr 2025</span>
+          </div>
+          <div class="cert-issuer">What If Design</div>
+          <p>Hands-on product design fellowship focused on real-world briefs, responsive mobile &amp; web interfaces, visual hierarchy, accessibility, and scalable design systems with industry mentorship.</p>
+          <a class="cert-link" href="https://drive.google.com/file/d/14IwF8ectU5e348u23T9tlycbX_jV6xt0/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </article>
+
+        <article class="cert-card reveal reveal-right">
+          <div class="cert-top">
+            <h4>Google UX Design Professional Specialization</h4>
+            <span class="mono" style="color:var(--mute)">Dec 2022 to May 2023</span>
+          </div>
+          <div class="cert-issuer">Coursera</div>
+          <p>Comprehensive specialization covering UX research, inclusive design, wireframing, usability testing, and high-fidelity prototyping in Figma and Adobe XD across three practical projects.</p>
+          <a class="cert-link" href="https://drive.google.com/file/d/1h7BamaOgCaJEDjAfgE49lAzMusdnTJ06/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </article>
+
+        <article class="cert-card reveal reveal-right">
+          <div class="cert-top">
+            <h4>CalArts Graphic Design Specialization</h4>
+            <span class="mono" style="color:var(--mute)">May 2023 to Jul 2024</span>
+          </div>
+          <div class="cert-issuer">Coursera</div>
+          <p>Covered graphic design fundamentals, typography, imagemaking, design history, and brand identity systems.</p>
+          <a class="cert-link" href="https://drive.google.com/file/d/1Loc_6Fj18X-XDPw9E7lG4H_JgR0fbEX_/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. PREVIOUS PORTFOLIO -->
+  <section class="section" id="previous-portfolio">
+    <div class="container">
+      <div class="prev-card tilt-card reveal" data-tilt="3">
+        <div class="tilt-sheen" aria-hidden="true"></div>
+        <div>
+          <span class="mono section-kicker">(09) Where It All Started</span>
+          <h2>Explore My Previous Portfolio &amp; Early Design Journey</h2>
+          <p>My earlier Google Sites portfolio preserves the roots of my design journey, including DA-IICT eCampus, Incite, ParentingEdge, FloralEase, WhisperWave, Delish UI, freelance sprints, certificates, and visual experiments.</p>
+          <a class="btn btn-primary" href="https://sites.google.com/view/ruchikaamin/" target="_blank" rel="noopener noreferrer">
+            Explore My Previous Portfolio <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="prev-highlights">
+          <small class="mono">Also documented there</small>
+          <ul><li>DA-IICT eCampus (WOC 5.0 Winner)</li>
+<li>Incite Women&#x27;s Mentorship App</li>
+<li>ParentingEdge &amp; FloralEase</li>
+<li>WhisperWave &amp; Delish Food UI</li>
+<li>Visual Experiments &amp; Certificates</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  
+  <section class="contact-section" id="contact">
+    <canvas id="contact-fluid" aria-hidden="true"></canvas>
+    <div class="container">
+      <span class="mono contact-kicker reveal">(10) Contact</span>
+      <h2 class="contact-heading reveal">Let's build something <span>thoughtful.</span></h2>
+      <p class="contact-sub reveal">
+        Open to full-time Product Designer and UI/UX Designer roles, product collaborations, and conversations with design teams.
+      </p>
+      <div class="contact-bar reveal">
+        <div class="contact-actions">
+          <button class="btn btn-light" type="button" data-copy-email="ruchiamin90@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> ruchiamin90@gmail.com
+          </button>
+          <a class="btn btn-outline-light" href="mailto:ruchiamin90@gmail.com">
+            Send Email <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn btn-outline-light" href="Ruchika-Amin-Resume.pdf" download>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume
+          </a>
+        </div>
+        <div class="social-links mono">
+          <a href="https://www.linkedin.com/in/ruchika-amin-105b97251/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a href="https://www.behance.net/aminruchika" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+<a href="https://github.com/Ruchii8803" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://sites.google.com/view/ruchikaamin/" target="_blank" rel="noopener noreferrer">Old Portfolio ↗</a>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <span>© 2026 Ruchika Amin · Ahmedabad, Gujarat, India</span>
+        <span>Product Designer · UI/UX Designer</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full resolution image preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <div class="drawer-backdrop" id="qv-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="60-second recruiter summary">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <span class="mono" style="color:var(--mute)">Quick View · 60-sec summary</span>
+        <button class="drawer-close" id="qv-close" type="button" aria-label="Close Quick View"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <h3>Ruchika Amin</h3>
+      <p class="drawer-bio">
+        Product &amp; UI/UX Designer with 2 years of industry experience across mobile apps, responsive web platforms, analytics dashboards, and brand identity. B.Tech ICT from DA-IICT. Based in Ahmedabad, India.
+      </p>
+
+      <span class="mono drawer-label">Selected Case Studies</span>
+      <div>
+        <a class="drawer-proj-row" href="work/bodsphere-mobile/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#7C3AED"></span>
+            <span>Bodsphere Mobile App</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">Nov</span>
+        </a>
+
+        <a class="drawer-proj-row" href="work/kaamflow/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#166534"></span>
+            <span>KaamFlow</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2026</span>
+        </a>
+
+        <a class="drawer-proj-row" href="work/bodsphere-web/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#4F46E5"></span>
+            <span>Bodsphere Web App</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">Nov</span>
+        </a>
+
+        <a class="drawer-proj-row" href="work/bloomify/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#C0267D"></span>
+            <span>Bloomify</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2025</span>
+        </a>
+
+        <a class="drawer-proj-row" href="work/aqua-explorer/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#1464C1"></span>
+            <span>aquaExplorer</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2024</span>
+        </a>
+
+        <a class="drawer-proj-row" href="work/quickpay/index.html">
+          <span class="drawer-proj-left">
+            <span class="drawer-dot" style="background:#3730A3"></span>
+            <span>QuickPay</span>
+          </span>
+          <span class="mono" style="color:var(--mute)">2023</span>
+        </a></div>
+
+      <span class="mono drawer-label">Experience</span>
+      <p style="font-size:14px;color:var(--ink-2)">
+        Bodsphere Yoga (UI/UX Designer, Nov 2025 to Present) · JustGroww (Product Designer) · Shiv Infra (UI/UX Designer) · Cligent Technologies (UX/UI Intern)
+      </p>
+
+      <span class="mono drawer-label">Core Tools</span>
+      <p style="font-size:14px;color:var(--ink-2)">
+        Figma · Figma Make · Framer · Adobe XD · Miro · Zeplin · Squarespace · HTML &amp; CSS
+      </p>
+
+      <div class="drawer-actions">
+        <a class="btn btn-primary btn-sm" href="Ruchika-Amin-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume</a>
+        <button class="btn btn-outline btn-sm" type="button" data-copy-email="ruchiamin90@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Email</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
