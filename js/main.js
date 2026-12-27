@@ -12,8 +12,54 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
+  /* ---------- 0. Persistent Light / Dark Theme Controller ---------- */
+  function initThemeToggle() {
+    const root = document.documentElement;
+    const toggles = $$('[data-theme-toggle]');
+
+    function getTheme() {
+      return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncUI(theme) {
+      const isDark = theme === 'dark';
+      toggles.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        const label = btn.querySelector('.theme-toggle-text');
+        if (label) label.textContent = isDark ? 'Light' : 'Dark';
+      });
+    }
+
+    function applyTheme(theme, persist) {
+      root.setAttribute('data-theme', theme);
+      syncUI(theme);
+      if (persist) {
+        try { localStorage.setItem('ra-theme', theme); } catch {}
+      }
+    }
+
+    syncUI(getTheme());
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = getTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+    });
+
+    // Keep theme synchronized across tabs/pages if changed in another tab
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ra-theme' && (e.newValue === 'dark' || e.newValue === 'light')) {
+        applyTheme(e.newValue, false);
+      }
+    });
+  }
+  initThemeToggle();
+
   /* ---------- 1. Interactive Fluid Silk Ribbon Canvas (Hero & Contact) ---------- */
-  function initFluidRibbon(canvasId, sectionId, darkMode) {
+  function initFluidRibbon(canvasId, sectionId, alwaysDark) {
     const cv = $(canvasId);
     const sec = $(sectionId);
     if (!cv || !sec || reducedMotion) return;
@@ -39,7 +85,7 @@
     let head = null;
     let tgt = null;
     let lastMove = -1e9;
-    let phase = darkMode ? 2.4 : 0.4;
+    let phase = alwaysDark ? 2.4 : 0.4;
 
     if (!isTouch) {
       sec.addEventListener('pointermove', (e) => {
@@ -53,6 +99,8 @@
       requestAnimationFrame(step);
       const r = sec.getBoundingClientRect();
       if (r.bottom < -80 || r.top > window.innerHeight + 80 || r.width < 10) return;
+
+      const isDark = alwaysDark || document.documentElement.getAttribute('data-theme') === 'dark';
 
       let goal = tgt;
       if (!goal || now - lastMove > 2600) {
@@ -76,7 +124,7 @@
       ctx.clearRect(0, 0, W, H);
       if (pts.length < 2) return;
 
-      const baseR = Math.min(W, H) * (darkMode ? 0.16 : 0.14);
+      const baseR = Math.min(W, H) * (isDark ? 0.16 : 0.14);
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -92,10 +140,10 @@
 
         const hueShift = (now * 0.015 + u * 85) % 360;
         const grad = ctx.createRadialGradient(p1.x, p1.y, 0, p1.x, p1.y, radius);
-        if (darkMode) {
-          grad.addColorStop(0, `hsla(${(265 + hueShift * 0.25) % 360}, 85%, 62%, ${(0.18 * u * age).toFixed(3)})`);
-          grad.addColorStop(0.55, `hsla(${(335 + hueShift * 0.2) % 360}, 82%, 56%, ${(0.08 * u * age).toFixed(3)})`);
-          grad.addColorStop(1, 'rgba(16, 16, 15, 0)');
+        if (isDark) {
+          grad.addColorStop(0, `hsla(${(265 + hueShift * 0.25) % 360}, 85%, 64%, ${(0.18 * u * age).toFixed(3)})`);
+          grad.addColorStop(0.55, `hsla(${(335 + hueShift * 0.2) % 360}, 82%, 58%, ${(0.08 * u * age).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(13, 13, 16, 0)');
         } else {
           grad.addColorStop(0, `hsla(${(252 + Math.sin(now * 0.0005 + u * 3) * 45) % 360}, 82%, 66%, ${(0.14 * u * age).toFixed(3)})`);
           grad.addColorStop(0.5, `hsla(${(322 + Math.cos(now * 0.0004 + u * 2) * 35) % 360}, 80%, 68%, ${(0.07 * u * age).toFixed(3)})`);
