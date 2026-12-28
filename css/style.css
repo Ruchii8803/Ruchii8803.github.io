@@ -1157,10 +1157,11 @@ html.theme-transitioning *::after {
 .dash-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 
 /* ---------- 5. ABOUT SECTION ---------- */
-.about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 68px); align-items: start; }
-.about-copy p { font-size: 16.5px; line-height: 1.72; color: var(--ink-2); margin-bottom: 18px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+.about-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.about-copy p { font-size: 16.5px; line-height: 1.72; color: var(--ink-2); margin-bottom: 16px; }
 .about-copy p:last-child { margin-bottom: 0; }
-.about-aside { display: flex; flex-direction: column; gap: 20px; }
+.about-aside { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .about-avatar-card {
   background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.95);
@@ -1168,14 +1169,13 @@ html.theme-transitioning *::after {
   padding: 12px;
   box-shadow: var(--shadow-3d-md);
 }
-.about-avatar-card img { width: 100%; aspect-ratio: 1215 / 1120; object-fit: cover; object-position: center top; border-radius: calc(var(--radius-lg) - 10px); }
-.about-card { background: var(--surface-elev); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: var(--radius-lg); padding: clamp(22px, 2.8vw, 30px); box-shadow: var(--shadow-3d-sm); }
-.fact-list { list-style: none; }
-.fact-list li { padding: 13px 0; border-bottom: 1px solid var(--line); }
-.fact-list li:first-child { padding-top: 0; }
-.fact-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.about-avatar-card img { width: 100%; aspect-ratio: 1215 / 1200; object-fit: cover; object-position: center top; border-radius: calc(var(--radius-lg) - 10px); }
+.about-card { background: var(--surface-elev); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: var(--radius-lg); padding: clamp(20px, 2.4vw, 28px); box-shadow: var(--shadow-3d-sm); }
+.fact-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.fact-list li { padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+.fact-list li:last-child { grid-column: 1 / -1; padding-bottom: 0; border-bottom: 0; }
 .fact-list small { display: block; color: var(--mute); margin-bottom: 3px; }
-.fact-list strong { font-size: 15px; font-weight: 600; color: var(--ink); }
+.fact-list strong { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
 
 /* ---------- 6. PROCESS WITH LIVE SCROLL PROGRESS BEAM ---------- */
 .process-rail {
@@ -1464,6 +1464,12 @@ html.theme-transitioning *::after {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1120px) and (min-width: 961px) {
+  .nav-links a { padding: 8px 10px; font-size: 13px; }
+  .brand-pill { padding: 6px 12px 6px 6px; font-size: 13.5px; }
+  .qv-label { display: none; }
+  .qv-btn { padding: 6px 9px; }
+}
 @media (max-width: 1024px) {
   .hero { min-height: auto; }
   .hero-grid, .about-grid, .edu-cert-grid, .prev-card, .case-two-col { grid-template-columns: minmax(0, 1fr); }
@@ -1498,6 +1504,7 @@ html.theme-transitioning *::after {
   .hero-watermark { font-size: clamp(68px, 19vw, 110px); }
   .video-shell { border-radius: var(--radius-md); }
   .video-badge { display: none; }
+  .fact-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .phone-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 350px) {
