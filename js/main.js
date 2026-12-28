@@ -12,10 +12,13 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-  /* ---------- 0. Persistent Light / Dark Theme Controller ---------- */
+  /* ---------- 0. Circular View-Transition Light / Dark Theme Controller ---------- */
   function initThemeToggle() {
     const root = document.documentElement;
     const toggles = $$('[data-theme-toggle]');
+    const mqlDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let activeTransition = null;
+    let transitionSeq = 0;
 
     function getTheme() {
       return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -25,10 +28,8 @@
       const isDark = theme === 'dark';
       toggles.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(isDark));
-        btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
-        btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
-        const label = btn.querySelector('.theme-toggle-text');
-        if (label) label.textContent = isDark ? 'Light' : 'Dark';
+        btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       });
     }
 
@@ -42,12 +43,90 @@
 
     syncUI(getTheme());
 
-    toggles.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = getTheme() === 'dark' ? 'light' : 'dark';
+    function toggleWithReveal(btn) {
+      const next = getTheme() === 'dark' ? 'light' : 'dark';
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Unsupported browser or reduced motion: switch immediately
+      if (prefersReduced || typeof document.startViewTransition !== 'function') {
         applyTheme(next, true);
-      });
+        return;
+      }
+
+      // Compute exact center of clicked button (works across all sizes & scroll positions)
+      const rect = btn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      // Rapid-click guard: finish any in-flight transition cleanly before starting the next
+      if (activeTransition) {
+        try { activeTransition.skipTransition(); } catch {}
+        activeTransition = null;
+      }
+
+      const seq = ++transitionSeq;
+      root.classList.add('theme-transitioning');
+
+      let transition;
+      try {
+        transition = document.startViewTransition(() => {
+          applyTheme(next, true);
+        });
+      } catch {
+        root.classList.remove('theme-transitioning');
+        applyTheme(next, true);
+        return;
+      }
+
+      activeTransition = transition;
+
+      transition.ready
+        .then(() => {
+          if (seq !== transitionSeq) return;
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 700,
+              easing: 'ease-in-out',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        })
+        .catch(() => {});
+
+      transition.finished
+        .finally(() => {
+          if (seq === transitionSeq) {
+            root.classList.remove('theme-transitioning');
+            activeTransition = null;
+          }
+        });
+    }
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => toggleWithReveal(btn));
     });
+
+    // Follow OS theme changes only if user has not saved a manual choice
+    if (mqlDark && typeof mqlDark.addEventListener === 'function') {
+      mqlDark.addEventListener('change', (e) => {
+        try {
+          const saved = localStorage.getItem('ra-theme');
+          if (saved !== 'dark' && saved !== 'light') {
+            applyTheme(e.matches ? 'dark' : 'light', false);
+          }
+        } catch {}
+      });
+    }
 
     // Keep theme synchronized across tabs/pages if changed in another tab
     window.addEventListener('storage', (e) => {
@@ -57,6 +136,27 @@
     });
   }
   initThemeToggle();
+
+  /* ---------- 0B. Lazy Intro Video Facade (loads youtube-nocookie iframe only on click) ---------- */
+  function initIntroVideo() {
+    $$('[data-yt-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const shell = btn.closest('[data-yt-id]');
+        if (!shell) return;
+        const vid = shell.getAttribute('data-yt-id');
+        const title = shell.getAttribute('data-yt-title') || 'Introduction Video';
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        shell.innerHTML = '';
+        shell.appendChild(iframe);
+      }, { once: true });
+    });
+  }
+  initIntroVideo();
 
   /* ---------- 1. Interactive Fluid Silk Ribbon Canvas (Hero & Contact) ---------- */
   function initFluidRibbon(canvasId, sectionId, alwaysDark) {
@@ -97,6 +197,7 @@
 
     function step(now) {
       requestAnimationFrame(step);
+      if (document.hidden) return;
       const r = sec.getBoundingClientRect();
       if (r.bottom < -80 || r.top > window.innerHeight + 80 || r.width < 10) return;
 
@@ -172,15 +273,29 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Exact sub-pixel verified eye geometry on avatar-hero-cutout.png (1199 x 1312)
-    // Gentle, natural, warm gaze range (never wide-eyed or eerie!)
+    // Exact sub-pixel verified eye geometry on waving avatar-hero-cutout.png (1199 x 1312)
+    // Gentle, natural, warm gaze range + organic periodic blinking
     const NAT_W = 1199;
     const NAT_H = 1312;
     const EYES = [
-      { cx: 567.0, cy: 145.0, irisR: 14.0, sclRx: 20.0, sclRy: 10.6, angle: 0.27, maxX: 3.4, maxY: 1.7 },
-      { cx: 638.5, cy: 165.5, irisR: 15.0, sclRx: 21.5, sclRy: 11.4, angle: 0.27, maxX: 3.6, maxY: 1.8 },
+      { cx: 602.0, cy: 138.0, irisR: 12.5, sclRx: 18.0, sclRy: 10.5, angle: 0.32, maxX: 3.2, maxY: 1.6 },
+      { cx: 667.0, cy: 162.5, irisR: 13.0, sclRx: 18.5, sclRy: 10.8, angle: 0.35, maxX: 3.4, maxY: 1.7 },
     ];
     const rimGlow = $('#hero-rim-glow');
+
+    // Natural hand-wave trigger: waves hi once after landing, and again on hover or tap
+    let waveTimer = null;
+    function triggerWave() {
+      if (!figure || figure.classList.contains('is-waving')) return;
+      figure.classList.add('is-waving');
+      clearTimeout(waveTimer);
+      waveTimer = setTimeout(() => figure.classList.remove('is-waving'), 1620);
+    }
+    if (figure) {
+      setTimeout(triggerWave, 650);
+      figure.addEventListener('pointerenter', triggerWave);
+      figure.addEventListener('click', triggerWave);
+    }
 
     let sprites = null;
     function buildIrisSprites() {
@@ -243,8 +358,8 @@
         const r = canvas.getBoundingClientRect();
         if (!r.width || !r.height || r.bottom < -40 || r.top > window.innerHeight + 40) return;
 
-        const faceX = r.left + r.width * 0.502;
-        const faceY = r.top + r.height * 0.118;
+        const faceX = r.left + r.width * 0.530;
+        const faceY = r.top + r.height * 0.114;
         const dx = e.clientX - faceX;
         const dy = e.clientY - faceY;
         const dist = Math.hypot(dx, dy);
@@ -274,6 +389,7 @@
 
     function renderEyes(now) {
       requestAnimationFrame(renderEyes);
+      if (document.hidden) return;
       if (!sprites) {
         buildIrisSprites();
         if (!sprites) return;
@@ -310,11 +426,15 @@
 
       ctx.clearRect(0, 0, cw, ch);
 
+      // Subtle organic blink every ~4.8s (160ms soft eyelid close/open)
+      const blinkCycle = (now % 4800);
+      const blinkAmt = blinkCycle < 160 ? Math.sin((blinkCycle / 160) * Math.PI) : 0;
+
       const mag = Math.hypot(curNX, curNY);
-      if (mag < 0.025) return;
+      if (mag < 0.025 && blinkAmt < 0.02) return;
 
       // Keep opacity soft & natural so eyelids and eye warmth stay 100% authentic
-      const alpha = clamp(mag / 0.22, 0, 0.88);
+      const alpha = Math.max(clamp(mag / 0.22, 0, 0.88), blinkAmt);
       const sx = cw / NAT_W;
       const sy = ch / NAT_H;
 
@@ -336,27 +456,42 @@
         ctx.ellipse(e.cx, e.cy + 0.8, e.sclRx, e.sclRy, e.angle, 0, Math.PI * 2);
         ctx.clip();
 
-        // Warm natural eye-white tone (never stark bright white)
-        const sg = ctx.createRadialGradient(e.cx, e.cy + 2, 3, e.cx, e.cy + 1, e.sclRx * 1.1);
-        sg.addColorStop(0, '#F7F1EC');
-        sg.addColorStop(0.65, '#E9DDD5');
-        sg.addColorStop(1, '#D4C1B6');
-        ctx.fillStyle = sg;
-        ctx.fillRect(e.cx - e.sclRx - 6, e.cy - e.sclRy - 6, (e.sclRx + 6) * 2, (e.sclRy + 6) * 2);
+        if (mag >= 0.025) {
+          // Warm natural eye-white tone (never stark bright white)
+          const sg = ctx.createRadialGradient(e.cx, e.cy + 2, 3, e.cx, e.cy + 1, e.sclRx * 1.1);
+          sg.addColorStop(0, '#F7F1EC');
+          sg.addColorStop(0.65, '#E9DDD5');
+          sg.addColorStop(1, '#D4C1B6');
+          ctx.fillStyle = sg;
+          ctx.fillRect(e.cx - e.sclRx - 6, e.cy - e.sclRy - 6, (e.sclRx + 6) * 2, (e.sclRy + 6) * 2);
 
-        ctx.drawImage(sp.canvas, e.cx + offX - sp.half, e.cy + offY - sp.half);
+          ctx.drawImage(sp.canvas, e.cx + offX - sp.half, e.cy + offY - sp.half);
 
-        // Generous natural upper-eyelid shadow so eyes stay warm and soft
-        ctx.save();
-        ctx.translate(e.cx, e.cy);
-        ctx.rotate(e.angle);
-        const lidGrad = ctx.createLinearGradient(0, -e.sclRy - 1, 0, -e.sclRy + 10);
-        lidGrad.addColorStop(0, 'rgba(36, 20, 12, 0.42)');
-        lidGrad.addColorStop(0.55, 'rgba(36, 20, 12, 0.14)');
-        lidGrad.addColorStop(1, 'rgba(36, 20, 12, 0)');
-        ctx.fillStyle = lidGrad;
-        ctx.fillRect(-e.sclRx - 4, -e.sclRy - 2, (e.sclRx + 4) * 2, 13);
-        ctx.restore();
+          // Generous natural upper-eyelid shadow so eyes stay warm and soft
+          ctx.save();
+          ctx.translate(e.cx, e.cy);
+          ctx.rotate(e.angle);
+          const lidGrad = ctx.createLinearGradient(0, -e.sclRy - 1, 0, -e.sclRy + 10);
+          lidGrad.addColorStop(0, 'rgba(36, 20, 12, 0.42)');
+          lidGrad.addColorStop(0.55, 'rgba(36, 20, 12, 0.14)');
+          lidGrad.addColorStop(1, 'rgba(36, 20, 12, 0)');
+          ctx.fillStyle = lidGrad;
+          ctx.fillRect(-e.sclRx - 4, -e.sclRy - 2, (e.sclRx + 4) * 2, 13);
+          ctx.restore();
+        }
+
+        // Smooth natural skin-toned upper eyelid blink sweep
+        if (blinkAmt > 0.02) {
+          ctx.save();
+          ctx.translate(e.cx, e.cy);
+          ctx.rotate(e.angle);
+          const lidDrop = (e.sclRy * 2 + 4) * blinkAmt;
+          ctx.fillStyle = '#EBB99A';
+          ctx.fillRect(-e.sclRx - 4, -e.sclRy - 3, (e.sclRx + 4) * 2, lidDrop);
+          ctx.fillStyle = '#2B1B14';
+          ctx.fillRect(-e.sclRx - 4, -e.sclRy - 3 + lidDrop - 2.2, (e.sclRx + 4) * 2, 2.4);
+          ctx.restore();
+        }
 
         ctx.restore();
       });
@@ -399,6 +534,7 @@
 
     function tickMarquee() {
       requestAnimationFrame(tickMarquee);
+      if (document.hidden) return;
       const group = marqueeTrack.firstElementChild;
       if (!group) return;
       const halfW = group.offsetWidth;
@@ -423,6 +559,7 @@
 
   function tickScroll() {
     requestAnimationFrame(tickScroll);
+    if (document.hidden) return;
     const sy = window.scrollY;
     scrollVel = lerp(scrollVel, sy - lastSY, 0.25);
     lastSY = sy;
@@ -648,6 +785,8 @@
   const lbClose = $('#lightbox-close');
   function openLightbox(src, alt, caption) {
     if (!lightbox || !lbImg) return;
+    lbImg.removeAttribute('width');
+    lbImg.removeAttribute('height');
     lbImg.src = src;
     lbImg.alt = alt || '';
     if (lbCap) lbCap.textContent = caption || alt || '';
