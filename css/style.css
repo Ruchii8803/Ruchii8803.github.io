@@ -985,7 +985,7 @@ html.theme-transitioning *::after {
 }
 .project-media {
   position: relative;
-  aspect-ratio: 16 / 10.6;
+  aspect-ratio: 16 / 9.6;
   overflow: hidden;
   background: var(--pj-bg, var(--paper-alt));
   border-bottom: 1px solid var(--line);

@@ -665,7 +665,7 @@
       const imgEl = media.querySelector('img');
       if (!imgEl || media.closest('.project-card')?.classList.contains('is-tilting')) continue;
       const offset = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
-      imgEl.style.transform = `scale(1.06) translate3d(0, ${(offset * -12).toFixed(1)}px, 0)`;
+      imgEl.style.transform = `scale(1.02) translate3d(0, ${(offset * -5).toFixed(1)}px, 0)`;
     }
   }
   requestAnimationFrame(tickScroll);
