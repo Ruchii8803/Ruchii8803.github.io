@@ -932,7 +932,7 @@ html.theme-transitioning *::after {
 .video-play-btn .icon-play {
   width: 28px;
   height: 28px;
-  margin-left: 3px;
+  display: block;
 }
 .video-facade:hover .video-play-btn,
 .video-facade:focus-visible .video-play-btn {
