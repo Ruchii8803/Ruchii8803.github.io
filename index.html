@@ -191,7 +191,7 @@
       </div>
       <div class="video-shell reveal" data-yt-id="ETHzg_2KqWM" data-yt-title="A Little Introduction | Ruchika Amin">
         <button class="video-facade" type="button" data-yt-play aria-label="Play introduction video: A Little Introduction by Ruchika Amin">
-          <img src="img/intro-video-poster.jpg" alt="A Little Introduction video thumbnail featuring Ruchika Amin" width="1280" height="720" decoding="async" loading="lazy">
+          <img src="img/intro-video-poster.jpg" alt="A Little Introduction video thumbnail featuring Ruchika Amin" width="2000" height="1125" decoding="async" loading="lazy">
           <span class="video-scrim" aria-hidden="true"></span>
           <span class="video-play-btn" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg></span>
           <span class="video-badge mono" aria-hidden="true">Watch Intro · YouTube</span>
@@ -633,9 +633,8 @@
       </div>
       <div class="about-grid">
         <div class="about-main reveal reveal-left">
-          <div class="about-copy"><p>I completed my B.Tech in Information and Communication Technology at Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT), Gandhinagar, in July 2025, and chose to build my career in product and UI/UX design.</p>
-<p>Good design is more than clean visuals. It is about understanding people, uncovering real needs, and making everyday workflows simpler. Over the past two years, I have worked end-to-end across consumer wellness platforms, financial wellness concepts, institutional dashboards, startups, and web products.</p>
-<p>While I use modern AI tools to speed up exploration and prototyping, every decision starts with critical thinking and user empathy. Away from Figma, you will find me writing poetry, practicing classical dance, or revisiting Don Norman&#x27;s The Design of Everyday Things.</p></div>
+          <div class="about-copy"><p>I graduated in ICT from DA-IICT (2025) and chose product design to turn complex workflows into clear, human digital experiences. Over the past 2 years, I have designed end-to-end across mobile apps, responsive web platforms, and analytics dashboards.</p>
+<p>I pair user empathy and structured thinking with modern AI tools to explore faster without sacrificing craft. Outside Figma, you will find me writing poetry, practicing classical dance, or revisiting Don Norman.</p></div>
           <div class="about-card">
             <ul class="fact-list"><li><small class="mono">Based in</small><strong>Ahmedabad, Gujarat, India</strong></li>
 <li><small class="mono">Current Role</small><strong>UI/UX Designer at Bodsphere Yoga (Remote)</strong></li>
@@ -666,44 +665,62 @@
           An iterative workflow grounded in user clarity, structured flows, and close collaboration with engineering teams.
         </p>
       </div>
+      <div class="process-stage reveal" id="process-stage" data-phase="discover">
+        <div class="process-char-visual" aria-hidden="true">
+          <div class="process-char-halo"></div>
+          <img class="process-pose p-discover is-active" src="img/process/process-think.png" alt="" width="672" height="840" loading="lazy" decoding="async">
+          <img class="process-pose p-design" src="img/process/process-laptop.png" alt="" width="840" height="706" loading="lazy" decoding="async">
+          <img class="process-pose p-ship" src="img/process/process-peace.png" alt="" width="834" height="840" loading="lazy" decoding="async">
+        </div>
+        <div class="process-stage-info">
+          <span class="mono" style="color:var(--mute)">Interactive Workflow Companion</span>
+          <h3 id="process-stage-title">Discover &amp; Frame the Problem</h3>
+          <p id="process-stage-desc">Hover or tap any step below to see how each stage moves from user empathy to developer-ready systems.</p>
+          <div class="process-phase-tabs" role="tablist" aria-label="Workflow phases">
+            <button class="phase-tab is-active" type="button" role="tab" aria-selected="true" data-phase-btn="discover">01-02 Discover</button>
+            <button class="phase-tab" type="button" role="tab" aria-selected="false" data-phase-btn="design">03-04 Design</button>
+            <button class="phase-tab" type="button" role="tab" aria-selected="false" data-phase-btn="ship">05-06 Ship</button>
+          </div>
+        </div>
+      </div>
       <div class="process-rail" aria-hidden="true"><i id="process-rail-fill"></i></div>
       <div class="process-grid">
-        <div class="process-card tilt-card reveal" data-tilt="5">
+        <div class="process-card tilt-card reveal" data-tilt="5" data-process-phase="discover" tabindex="0">
           <div class="tilt-sheen" aria-hidden="true"></div>
           <span class="mono process-step">Step 01</span>
           <h3>Understand &amp; Empathize</h3>
           <p>Unpack business requirements, technical constraints, and the real human problem before opening a design canvas.</p>
         </div>
 
-        <div class="process-card tilt-card reveal" data-tilt="5">
+        <div class="process-card tilt-card reveal" data-tilt="5" data-process-phase="discover" tabindex="0">
           <div class="tilt-sheen" aria-hidden="true"></div>
           <span class="mono process-step">Step 02</span>
           <h3>Research &amp; Benchmark</h3>
           <p>Study user behaviour, personas, heuristic evaluations, and product benchmarks to uncover genuine friction.</p>
         </div>
 
-        <div class="process-card tilt-card reveal" data-tilt="5">
+        <div class="process-card tilt-card reveal" data-tilt="5" data-process-phase="design" tabindex="0">
           <div class="tilt-sheen" aria-hidden="true"></div>
           <span class="mono process-step">Step 03</span>
           <h3>Architecture &amp; User Flows</h3>
           <p>Map clear user flows and screen hierarchies so every view, tab, and action has a deliberate purpose.</p>
         </div>
 
-        <div class="process-card tilt-card reveal" data-tilt="5">
+        <div class="process-card tilt-card reveal" data-tilt="5" data-process-phase="design" tabindex="0">
           <div class="tilt-sheen" aria-hidden="true"></div>
           <span class="mono process-step">Step 04</span>
           <h3>Wireframes &amp; Prototypes</h3>
           <p>Iterate quickly from sketches and wireframes to clickable Figma prototypes to validate usability early.</p>
         </div>
 
-        <div class="process-card tilt-card reveal" data-tilt="5">
+        <div class="process-card tilt-card reveal" data-tilt="5" data-process-phase="ship" tabindex="0">
           <div class="tilt-sheen" aria-hidden="true"></div>
           <span class="mono process-step">Step 05</span>
           <h3>Visual Design &amp; Systems</h3>
           <p>Craft minimal, accessible high-fidelity interfaces backed by reusable components and responsive patterns.</p>
         </div>
 
-        <div class="process-card tilt-card reveal" data-tilt="5">
+        <div class="process-card tilt-card reveal" data-tilt="5" data-process-phase="ship" tabindex="0">
           <div class="tilt-sheen" aria-hidden="true"></div>
           <span class="mono process-step">Step 06</span>
           <h3>Developer Handoff</h3>

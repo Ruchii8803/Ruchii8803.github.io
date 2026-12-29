@@ -505,6 +505,68 @@
   }
   initAvatarEyeTracking();
 
+  /* ---------- 2a. Interactive Process Workflow Companion ---------- */
+  function initProcessCompanion() {
+    const procStage = $('#process-stage');
+    if (!procStage) return;
+    const procTitle = $('#process-stage-title');
+    const procDesc = $('#process-stage-desc');
+    const PHASE_META = {
+      discover: {
+        title: 'Discover & Frame the Problem',
+        desc: 'Understanding real user constraints, mapping journeys, and clarifying information architecture before sketching screens.',
+      },
+      design: {
+        title: 'Craft Interfaces & Design Systems',
+        desc: 'Translating user flows into scalable Figma components, responsive layouts, and interactive prototypes.',
+      },
+      ship: {
+        title: 'Test, Refine & Hand Off Cleanly',
+        desc: 'Validating usability edge cases and partnering closely with engineers so shipped products match design intent.',
+      },
+    };
+    let userLockedPhase = false;
+    function setProcessPhase(phase, fromUser = false) {
+      if (!PHASE_META[phase]) return;
+      if (fromUser) userLockedPhase = true;
+      procStage.setAttribute('data-phase', phase);
+      $$('.process-pose', procStage).forEach((el) => {
+        el.classList.toggle('is-active', el.classList.contains(`p-${phase}`));
+      });
+      $$('[data-phase-btn]', procStage).forEach((btn) => {
+        const active = btn.getAttribute('data-phase-btn') === phase;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      $$('.process-card[data-process-phase]').forEach((card) => {
+        card.classList.toggle('is-phase-active', card.getAttribute('data-process-phase') === phase);
+      });
+      if (procTitle) procTitle.textContent = PHASE_META[phase].title;
+      if (procDesc) procDesc.textContent = PHASE_META[phase].desc;
+    }
+    $$('[data-phase-btn]', procStage).forEach((btn) => {
+      btn.addEventListener('click', () => setProcessPhase(btn.getAttribute('data-phase-btn'), true));
+    });
+    $$('.process-card[data-process-phase]').forEach((card) => {
+      const phase = card.getAttribute('data-process-phase');
+      card.addEventListener('pointerenter', () => setProcessPhase(phase, true));
+      card.addEventListener('focus', () => setProcessPhase(phase, true));
+    });
+    const procSec = $('#process');
+    if (procSec) {
+      window.addEventListener('scroll', () => {
+        if (userLockedPhase) return;
+        const r = procSec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const progress = clamp((window.innerHeight * 0.55 - r.top) / Math.max(r.height, 300), 0, 1);
+        if (progress < 0.36) setProcessPhase('discover');
+        else if (progress < 0.72) setProcessPhase('design');
+        else setProcessPhase('ship');
+      }, { passive: true });
+    }
+  }
+  initProcessCompanion();
+
   /* ---------- 2b. Cycling Hero Watermark (RUCHIKA <-> DESIGNER) ---------- */
   const wmWords = $$('#hero-watermark .wm-word');
   if (wmWords.length > 1 && !reducedMotion) {
